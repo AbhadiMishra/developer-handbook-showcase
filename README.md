@@ -4,6 +4,8 @@ A personal knowledge base that turns engineering problems into short, searchable
 
 Built by **Abhinav Mishra**, with AI coding assistants. The source code is private. I am happy to run the app and walk through the code in an interview.
 
+**[Open the live website](https://abhinav-handbook.pages.dev)** to read the published entries.
+
 ![A handbook entry open in the reader](images/reader.png)
 
 *All screenshots use made-up sample entries.*
