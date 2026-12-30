@@ -22,7 +22,7 @@ I wanted one place that:
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[AI assistants] -->|suggest an entry| B[Online inbox]
     B -->|collected by| C[Private app on my laptop]
     C --> D{I review it}
