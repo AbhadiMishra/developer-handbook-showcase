@@ -2,7 +2,7 @@
 
 A personal knowledge base that turns engineering problems into short, searchable lessons. AI assistants can suggest entries, but nothing is saved to the handbook or published until a person approves it.
 
-Built by **Abhadi Mishra**, with AI coding assistants. The source code is private. I am happy to run the app and walk through the code in an interview.
+Built by **Abhinav Mishra**, with AI coding assistants. The source code is private. I am happy to run the app and walk through the code in an interview.
 
 ![A handbook entry open in the reader](images/reader.png)
 
@@ -80,4 +80,4 @@ The setup guide for Claude Code, Codex and Antigravity is in [developer-handbook
 
 ---
 
-© 2026 Abhadi Mishra. All rights reserved.
+© 2026 Abhinav Mishra. All rights reserved.
