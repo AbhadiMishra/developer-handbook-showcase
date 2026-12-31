@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 960" width="1660" height="960" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, Arial, sans-serif">
+<title id="t">Developer Handbook: laptop database</title>
+<desc id="d">One PostgreSQL 18 database in Docker. PK = primary key, FK = foreign key, ? = may be empty.</desc>
+<defs><marker id="a9a5b00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a5b00"/></marker></defs>
+<rect x="0" y="0" width="1660" height="960" rx="0" fill="#f4f6f5" stroke="none" stroke-width="1.5"/>
+<rect x="1302" y="26" width="318" height="34" rx="17" fill="#9a5b00" stroke="none" stroke-width="1.5"/>
+<text x="1461" y="48" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">LAPTOP VERSION · STOPPED 31 DEC 2026</text>
+<text x="40" y="50" font-size="26" fill="#13262c" font-weight="700">Developer Handbook: laptop database</text>
+<text x="40" y="76" font-size="14" fill="#51636a">One PostgreSQL 18 database in Docker. PK = primary key, FK = foreign key, ? = may be empty.</text>
+<rect x="20" y="100" width="1620" height="800" rx="16" fill="none" stroke="#9a5b00" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="38" y="127" font-size="15" fill="#9a5b00" font-weight="700">Handbook database · private</text>
+<rect x="40" y="150" width="310" height="122" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="40" y="150" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="52" y="169" font-size="14" fill="#fff" font-weight="700">chapters</text>
+<text x="52" y="198" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="92" y="198" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="338" y="198" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="92" y="217" font-size="12.5" fill="#13262c">title</text>
+<text x="338" y="217" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="92" y="236" font-size="12.5" fill="#13262c">slug</text>
+<text x="338" y="236" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="92" y="255" font-size="12.5" fill="#13262c">created_at</text>
+<text x="338" y="255" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="40" y="365" width="310" height="236" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="40" y="365" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="52" y="384" font-size="14" fill="#fff" font-weight="700">submissions</text>
+<text x="52" y="413" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="92" y="413" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="338" y="413" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="92" y="432" font-size="12.5" fill="#13262c">external_submission_id</text>
+<text x="338" y="432" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="92" y="451" font-size="12.5" fill="#13262c">agent_id</text>
+<text x="338" y="451" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="52" y="470" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="92" y="470" font-size="12.5" fill="#13262c">entry_id</text>
+<text x="338" y="470" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid ?</text>
+<text x="92" y="489" font-size="12.5" fill="#13262c">source_json</text>
+<text x="338" y="489" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">jsonb</text>
+<text x="92" y="508" font-size="12.5" fill="#13262c">status</text>
+<text x="338" y="508" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="52" y="527" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="92" y="527" font-size="12.5" fill="#13262c">duplicate_of_id</text>
+<text x="338" y="527" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid ?</text>
+<text x="92" y="546" font-size="12.5" fill="#13262c">created_at</text>
+<text x="338" y="546" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<text x="92" y="565" font-size="12.5" fill="#13262c">updated_at</text>
+<text x="338" y="565" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<text x="92" y="584" font-size="12.5" fill="#13262c">redacted_at</text>
+<text x="338" y="584" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz ?</text>
+<rect x="40" y="640" width="310" height="179" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="40" y="640" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="52" y="659" font-size="14" fill="#fff" font-weight="700">proposals</text>
+<text x="52" y="688" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="92" y="688" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="338" y="688" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="52" y="707" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="92" y="707" font-size="12.5" fill="#13262c">entry_id</text>
+<text x="338" y="707" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid ?</text>
+<text x="92" y="726" font-size="12.5" fill="#13262c">proposal_type</text>
+<text x="338" y="726" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="92" y="745" font-size="12.5" fill="#13262c">payload</text>
+<text x="338" y="745" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">jsonb</text>
+<text x="92" y="764" font-size="12.5" fill="#13262c">status</text>
+<text x="338" y="764" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="92" y="783" font-size="12.5" fill="#13262c">rejection_reason</text>
+<text x="338" y="783" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="92" y="802" font-size="12.5" fill="#13262c">created_at</text>
+<text x="338" y="802" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="440" y="150" width="310" height="445" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="440" y="150" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="452" y="169" font-size="14" fill="#fff" font-weight="700">entries</text>
+<text x="452" y="198" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="492" y="198" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="738" y="198" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="452" y="217" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="492" y="217" font-size="12.5" fill="#13262c">chapter_id</text>
+<text x="738" y="217" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="492" y="236" font-size="12.5" fill="#13262c">kind</text>
+<text x="738" y="236" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="492" y="255" font-size="12.5" fill="#13262c">title</text>
+<text x="738" y="255" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="492" y="274" font-size="12.5" fill="#13262c">status</text>
+<text x="738" y="274" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="492" y="293" font-size="12.5" fill="#13262c">rejection_reason</text>
+<text x="738" y="293" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="492" y="312" font-size="12.5" fill="#13262c">created_at</text>
+<text x="738" y="312" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<text x="492" y="331" font-size="12.5" fill="#13262c">updated_at</text>
+<text x="738" y="331" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<text x="492" y="350" font-size="12.5" fill="#13262c">review_enabled</text>
+<text x="738" y="350" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">boolean</text>
+<text x="492" y="369" font-size="12.5" fill="#13262c">embedding_version</text>
+<text x="738" y="369" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="492" y="388" font-size="12.5" fill="#13262c">publication_title</text>
+<text x="738" y="388" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="492" y="407" font-size="12.5" fill="#13262c">title_slug</text>
+<text x="738" y="407" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="492" y="426" font-size="12.5" fill="#13262c">topic_slug</text>
+<text x="738" y="426" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="492" y="445" font-size="12.5" fill="#13262c">visibility</text>
+<text x="738" y="445" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="492" y="464" font-size="12.5" fill="#13262c">publication_status</text>
+<text x="738" y="464" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="492" y="483" font-size="12.5" fill="#13262c">published_at</text>
+<text x="738" y="483" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz ?</text>
+<text x="492" y="502" font-size="12.5" fill="#13262c">publication_updated_at</text>
+<text x="738" y="502" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz ?</text>
+<text x="492" y="521" font-size="12.5" fill="#13262c">sticky_notes</text>
+<text x="738" y="521" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">jsonb ?</text>
+<text x="492" y="540" font-size="12.5" fill="#13262c">category</text>
+<text x="738" y="540" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="492" y="559" font-size="12.5" fill="#13262c">number</text>
+<text x="738" y="559" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">integer</text>
+<text x="492" y="578" font-size="12.5" fill="#13262c">reviewed_at</text>
+<text x="738" y="578" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz ?</text>
+<rect x="850" y="150" width="310" height="198" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="850" y="150" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="862" y="169" font-size="14" fill="#fff" font-weight="700">sections</text>
+<text x="862" y="198" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="902" y="198" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="1148" y="198" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="862" y="217" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="902" y="217" font-size="12.5" fill="#13262c">entry_id</text>
+<text x="1148" y="217" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="902" y="236" font-size="12.5" fill="#13262c">slug</text>
+<text x="1148" y="236" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="902" y="255" font-size="12.5" fill="#13262c">heading</text>
+<text x="1148" y="255" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="902" y="274" font-size="12.5" fill="#13262c">body_markdown</text>
+<text x="1148" y="274" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="902" y="293" font-size="12.5" fill="#13262c">reason_type</text>
+<text x="1148" y="293" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="902" y="312" font-size="12.5" fill="#13262c">position</text>
+<text x="1148" y="312" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">integer</text>
+<text x="902" y="331" font-size="12.5" fill="#13262c">embedding_version</text>
+<text x="1148" y="331" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<rect x="850" y="375" width="310" height="122" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="850" y="375" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="862" y="394" font-size="14" fill="#fff" font-weight="700">revisions</text>
+<text x="862" y="423" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="902" y="423" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="1148" y="423" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="862" y="442" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="902" y="442" font-size="12.5" fill="#13262c">entry_id</text>
+<text x="1148" y="442" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="902" y="461" font-size="12.5" fill="#13262c">snapshot</text>
+<text x="1148" y="461" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">jsonb</text>
+<text x="902" y="480" font-size="12.5" fill="#13262c">created_at</text>
+<text x="1148" y="480" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="850" y="520" width="310" height="84" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="850" y="520" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="862" y="539" font-size="14" fill="#fff" font-weight="700">entry_links</text>
+<text x="862" y="568" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="902" y="568" font-size="12.5" fill="#13262c" font-weight="700">entry_id</text>
+<text x="1148" y="568" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="862" y="587" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="902" y="587" font-size="12.5" fill="#13262c" font-weight="700">linked_entry_id</text>
+<text x="1148" y="587" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<rect x="850" y="625" width="310" height="122" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="850" y="625" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="862" y="644" font-size="14" fill="#fff" font-weight="700">learning_progress</text>
+<text x="862" y="673" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="902" y="673" font-size="12.5" fill="#13262c" font-weight="700">entry_id</text>
+<text x="1148" y="673" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="902" y="692" font-size="12.5" fill="#13262c">last_score</text>
+<text x="1148" y="692" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">numeric ?</text>
+<text x="902" y="711" font-size="12.5" fill="#13262c">next_due_at</text>
+<text x="1148" y="711" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz ?</text>
+<text x="902" y="730" font-size="12.5" fill="#13262c">updated_at</text>
+<text x="1148" y="730" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="1290" y="150" width="310" height="84" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1290" y="150" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="1302" y="169" font-size="14" fill="#fff" font-weight="700">section_sources</text>
+<text x="1302" y="198" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="1342" y="198" font-size="12.5" fill="#13262c" font-weight="700">section_id</text>
+<text x="1588" y="198" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1302" y="217" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="1342" y="217" font-size="12.5" fill="#13262c" font-weight="700">source_id</text>
+<text x="1588" y="217" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<rect x="1290" y="270" width="310" height="122" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1290" y="270" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="1302" y="289" font-size="14" fill="#fff" font-weight="700">sources</text>
+<text x="1302" y="318" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="1342" y="318" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="1588" y="318" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1342" y="337" font-size="12.5" fill="#13262c">title</text>
+<text x="1588" y="337" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1342" y="356" font-size="12.5" fill="#13262c">locator</text>
+<text x="1588" y="356" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text ?</text>
+<text x="1342" y="375" font-size="12.5" fill="#13262c">created_at</text>
+<text x="1588" y="375" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="1290" y="420" width="310" height="160" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1290" y="420" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="1302" y="439" font-size="14" fill="#fff" font-weight="700">embeddings</text>
+<text x="1302" y="468" font-size="10" fill="#9a5b00" font-weight="700">PK FK</text>
+<text x="1342" y="468" font-size="12.5" fill="#13262c" font-weight="700">section_id</text>
+<text x="1588" y="468" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1342" y="487" font-size="12.5" fill="#13262c">embedding</text>
+<text x="1588" y="487" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">vector(768)</text>
+<text x="1342" y="506" font-size="12.5" fill="#13262c">model</text>
+<text x="1588" y="506" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1342" y="525" font-size="12.5" fill="#13262c">created_at</text>
+<text x="1588" y="525" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<text x="1302" y="544" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="1342" y="544" font-size="12.5" fill="#13262c">entry_version</text>
+<text x="1588" y="544" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1302" y="563" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="1342" y="563" font-size="12.5" fill="#13262c">section_version</text>
+<text x="1588" y="563" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<rect x="1290" y="615" width="310" height="179" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1290" y="615" width="310" height="28" rx="10" fill="#1f5f9e" stroke="#1f5f9e" stroke-width="1.5"/>
+<text x="1302" y="634" font-size="14" fill="#fff" font-weight="700">quiz_questions</text>
+<text x="1302" y="663" font-size="10" fill="#1a6444" font-weight="700">PK</text>
+<text x="1342" y="663" font-size="12.5" fill="#13262c" font-weight="700">id</text>
+<text x="1588" y="663" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1302" y="682" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="1342" y="682" font-size="12.5" fill="#13262c">entry_id</text>
+<text x="1588" y="682" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1302" y="701" font-size="10" fill="#9a5b00" font-weight="700">FK</text>
+<text x="1342" y="701" font-size="12.5" fill="#13262c">section_id</text>
+<text x="1588" y="701" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1342" y="720" font-size="12.5" fill="#13262c">prompt</text>
+<text x="1588" y="720" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1342" y="739" font-size="12.5" fill="#13262c">options</text>
+<text x="1588" y="739" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">jsonb</text>
+<text x="1342" y="758" font-size="12.5" fill="#13262c">explanation</text>
+<text x="1588" y="758" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1342" y="777" font-size="12.5" fill="#13262c">status</text>
+<text x="1588" y="777" font-size="11.5" fill="#51636a" text-anchor="end" font-family="Consolas, Menlo, monospace">text</text>
+<polyline points="440,213 400,213 400,194 351,194" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="350,466 380,466 380,330 439,330" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="350,703 405,703 405,360 439,360" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="160,365 160,343 230,343 230,364" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<text x="40" y="333" font-size="12" fill="#9a5b00">duplicate_of_id points to another submission</text>
+<polyline points="850,213 751,213" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="850,438 832,438 832,390 751,390" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="850,564 812,564 812,430 751,430" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="850,583 796,583 796,460 751,460" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="850,669 778,669 778,500 751,500" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1290,194 1161,194" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1350,234 1350,269" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1290,464 1255,464 1255,240 1161,240" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1290,559 1230,559 1230,275 1161,275" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1290,697 1205,697 1205,305 1161,305" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1600,678 1613,678 1613,835 650,835 650,596" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<polyline points="1600,540 1626,540 1626,860 560,860 560,596" fill="none" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<text x="850" y="772" font-size="13" fill="#51636a">embeddings: numbers for search by meaning</text>
+<text x="850" y="791" font-size="13" fill="#51636a">learning_progress and quiz_questions: quizzes</text>
+<text x="850" y="810" font-size="13" fill="#51636a">These three are not in the online version.</text>
+<line x1="40" y1="930" x2="78" y2="930" stroke="#9a5b00" stroke-width="2" marker-end="url(#a9a5b00)"/>
+<text x="90" y="934" font-size="13" fill="#51636a">Foreign key (FK) points to the table it belongs to</text>
+<text x="560" y="934" font-size="13" fill="#51636a">Before the switch, suggestions came from the online inbox database.</text>
+</svg>

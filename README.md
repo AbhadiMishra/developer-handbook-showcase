@@ -36,13 +36,7 @@ flowchart TD
 
 The private app is behind a sign-in that only I can pass. The public website has its own database, which holds only published entries, so it has no connection to the private ones.
 
-This is the whole online version in detail:
-
-[![Diagram of the inbox, the private app, the public website, their databases and the weekly backup](images/online-app.svg)](images/online-app.svg)
-
-The first version ran on my laptop. I stopped it after the move and kept it as an older copy:
-
-[![Diagram of the first version: the app and its database on a laptop, with an inbox and a website on Cloudflare](images/laptop-app.svg)](images/laptop-app.svg)
+The [detailed diagrams](#detailed-diagrams) show every part of the app and its databases.
 
 ## What I built
 
@@ -108,6 +102,30 @@ The source code is private. I am happy to run the app and walk through the code 
 - **AI connection:** Model Context Protocol
 - **First version, on my laptop:** Node.js, Fastify, PostgreSQL and Docker
 - **Tests:** Node.js test runner, jsdom and Playwright
+
+## Detailed diagrams
+
+Select a diagram to see it full size.
+
+### Online version (current)
+
+**App:** the inbox, the private app and the public website are separate services on Cloudflare.
+
+[![Diagram of the inbox, the private app, the public website, their databases and the weekly backup](images/online-app.svg)](images/online-app.svg)
+
+**Databases:** each service has its own database, so the public website cannot reach private entries.
+
+[![Diagram of the tables in the main, inbox and website databases, and how data is copied between them](images/online-databases.svg)](images/online-databases.svg)
+
+### Laptop version (stopped)
+
+**App:** the first version ran in Docker on my laptop. I stopped it after the move and kept it as an older copy.
+
+[![Diagram of the first version: the app and its database on a laptop, with an inbox and a website on Cloudflare](images/laptop-app.svg)](images/laptop-app.svg)
+
+**Database:** one PostgreSQL database held everything, including quizzes and search by meaning.
+
+[![Diagram of the 12 tables in the laptop version's PostgreSQL database](images/laptop-databases.svg)](images/laptop-databases.svg)
 
 ## Testing
 
