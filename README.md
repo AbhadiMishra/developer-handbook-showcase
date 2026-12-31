@@ -36,6 +36,10 @@ flowchart TD
 
 The private app is behind a sign-in that only I can pass. The public website has its own database, which holds only published entries, so it has no connection to the private ones.
 
+This is the whole online version in detail:
+
+[![Diagram of the inbox, the private app, the public website, their databases and the weekly backup](images/online-app.svg)](images/online-app.svg)
+
 ## What I built
 
 - **Review queue:** compare the current and proposed text, then approve or reject it.

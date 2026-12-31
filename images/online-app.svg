@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 1120" width="1660" height="1120" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, Arial, sans-serif">
+<title id="t">Developer Handbook: online app</title>
+<desc id="d">Three separate services on Cloudflare. The public website has no access to the private entries.</desc>
+<defs><marker id="a1a6444" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a6444"/></marker><marker id="a1f5f9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5f9e"/></marker></defs>
+<rect x="0" y="0" width="1660" height="1120" rx="0" fill="#f4f6f5" stroke="none" stroke-width="1.5"/>
+<rect x="1478" y="26" width="142" height="34" rx="17" fill="#1a6444" stroke="none" stroke-width="1.5"/>
+<text x="1549" y="48" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">ONLINE VERSION</text>
+<text x="40" y="50" font-size="26" fill="#13262c" font-weight="700">Developer Handbook: online app</text>
+<text x="40" y="76" font-size="14" fill="#51636a">Three separate services on Cloudflare. The public website has no access to the private entries.</text>
+<rect x="375" y="105" width="1260" height="785" rx="16" fill="none" stroke="#1a6444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="393" y="132" font-size="15" fill="#1a6444" font-weight="700">Cloudflare (free plan)</text>
+<rect x="40" y="160" width="270" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="170" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="58" y="186" font-size="16" fill="#13262c" font-weight="700">Browser chats</text>
+<text x="58" y="207" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="207" font-size="13" fill="#51636a">Claude, ChatGPT and Gemini</text>
+<rect x="40" y="275" width="270" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="285" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="58" y="301" font-size="16" fill="#13262c" font-weight="700">AI agents</text>
+<text x="58" y="322" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="322" font-size="13" fill="#51636a">Claude Code, Codex, Antigravity</text>
+<rect x="400" y="185" width="240" height="140" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="400" y="195" width="5" height="120" rx="2" fill="#1a6444"/>
+<text x="418" y="211" font-size="16" fill="#13262c" font-weight="700">Inbox sign-in</text>
+<text x="418" y="232" font-size="13" fill="#1a6444">•</text>
+<text x="431" y="232" font-size="13" fill="#51636a">Chats: sign-in page (OAuth)</text>
+<text x="418" y="253" font-size="13" fill="#1a6444">•</text>
+<text x="431" y="253" font-size="13" fill="#51636a">Agents: one key each, stored</text>
+<text x="431" y="271" font-size="13" fill="#51636a">only as a hash</text>
+<rect x="730" y="150" width="370" height="235" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="730" y="160" width="5" height="215" rx="2" fill="#1a6444"/>
+<text x="748" y="176" font-size="16" fill="#13262c" font-weight="700">Inbox</text>
+<text x="748" y="195" font-size="12" fill="#1a6444" font-family="Consolas, Menlo, monospace">Cloudflare Worker</text>
+<text x="748" y="217" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="217" font-size="13" fill="#51636a">Accepts connections from AI tools through MCP</text>
+<text x="748" y="238" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="238" font-size="13" fill="#51636a">Send tools: submit_entry, suggest_change,</text>
+<text x="761" y="256" font-size="13" fill="#51636a">comment_on_entry, suggest_quiz_question</text>
+<text x="748" y="277" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="277" font-size="13" fill="#51636a">Read tools: search_public_entries,</text>
+<text x="761" y="295" font-size="13" fill="#51636a">read_public_entry. They read only the public</text>
+<text x="761" y="313" font-size="13" fill="#51636a">website.</text>
+<text x="748" y="334" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="334" font-size="13" fill="#51636a">Deletes collected suggestions after 7 days</text>
+<rect x="1210" y="150" width="390" height="112" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1210" y="160" width="5" height="92" rx="2" fill="#1f5f9e"/>
+<text x="1228" y="176" font-size="16" fill="#13262c" font-weight="700">Inbox database</text>
+<text x="1228" y="195" font-size="12" fill="#1f5f9e" font-family="Consolas, Menlo, monospace">Cloudflare D1</text>
+<text x="1228" y="217" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="217" font-size="13" fill="#51636a">Suggestions waiting to be collected</text>
+<text x="1228" y="238" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="238" font-size="13" fill="#51636a">Names and hashes of the access keys</text>
+<rect x="1210" y="285" width="390" height="88" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1210" y="295" width="5" height="68" rx="2" fill="#1f5f9e"/>
+<text x="1228" y="311" font-size="16" fill="#13262c" font-weight="700">Chat sign-ins</text>
+<text x="1228" y="330" font-size="12" fill="#1f5f9e" font-family="Consolas, Menlo, monospace">Cloudflare KV</text>
+<text x="1228" y="352" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="352" font-size="13" fill="#51636a">Browser chats that are signed in</text>
+<polyline points="310,201 355,201 355,240 398,240" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="310,316 355,316 355,275 398,275" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="640,255 728,255" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1100,185 1208,185" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1100,330 1208,330" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<rect x="40" y="450" width="270" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="460" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="58" y="476" font-size="16" fill="#13262c" font-weight="700">Owner</text>
+<text x="58" y="497" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="497" font-size="13" fill="#51636a">Any browser, on any device</text>
+<rect x="40" y="565" width="270" height="100" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="575" width="5" height="80" rx="2" fill="#1a6444"/>
+<text x="58" y="591" font-size="16" fill="#13262c" font-weight="700">Handbook skills</text>
+<text x="58" y="612" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="612" font-size="13" fill="#51636a">Run on the laptop and use a</text>
+<text x="71" y="630" font-size="13" fill="#51636a">service token</text>
+<rect x="400" y="470" width="240" height="165" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="400" y="480" width="5" height="145" rx="2" fill="#1a6444"/>
+<text x="418" y="496" font-size="16" fill="#13262c" font-weight="700">Cloudflare Access</text>
+<text x="418" y="517" font-size="13" fill="#1a6444">•</text>
+<text x="431" y="517" font-size="13" fill="#51636a">Lets in only the owner's</text>
+<text x="431" y="535" font-size="13" fill="#51636a">email or the service token</text>
+<text x="418" y="556" font-size="13" fill="#1a6444">•</text>
+<text x="431" y="556" font-size="13" fill="#51636a">The app checks the signed</text>
+<text x="431" y="574" font-size="13" fill="#51636a">proof again itself</text>
+<rect x="730" y="440" width="370" height="225" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="730" y="450" width="5" height="205" rx="2" fill="#1a6444"/>
+<text x="748" y="466" font-size="16" fill="#13262c" font-weight="700">Private owner app</text>
+<text x="748" y="485" font-size="12" fill="#1a6444" font-family="Consolas, Menlo, monospace">Cloudflare Worker</text>
+<text x="748" y="507" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="507" font-size="13" fill="#51636a">React screens and a private API</text>
+<text x="748" y="528" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="528" font-size="13" fill="#51636a">Review, edit, search, history, access keys and</text>
+<text x="761" y="546" font-size="13" fill="#51636a">publishing</text>
+<text x="748" y="567" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="567" font-size="13" fill="#51636a">Every 5 minutes: collects new suggestions</text>
+<text x="748" y="588" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="588" font-size="13" fill="#51636a">Pauses until the next day before the free limits</text>
+<text x="761" y="606" font-size="13" fill="#51636a">are used up</text>
+<rect x="1210" y="485" width="390" height="130" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1210" y="495" width="5" height="110" rx="2" fill="#1f5f9e"/>
+<text x="1228" y="511" font-size="16" fill="#13262c" font-weight="700">Main database</text>
+<text x="1228" y="530" font-size="12" fill="#1f5f9e" font-family="Consolas, Menlo, monospace">Cloudflare D1</text>
+<text x="1228" y="552" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="552" font-size="13" fill="#51636a">All entries, private and public</text>
+<text x="1228" y="573" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="573" font-size="13" fill="#51636a">Collected suggestions and edit history</text>
+<text x="1228" y="594" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="594" font-size="13" fill="#51636a">Only the owner app can open it</text>
+<polyline points="310,491 355,491 355,535 398,535" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="310,615 355,615 355,570 398,570" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="640,552 728,552" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1100,552 1208,552" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1208,235 1165,235 1165,470 1102,470" fill="none" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1f5f9e)"/>
+<rect x="1082.85" y="412" width="144.29999999999998" height="17" rx="4" fill="#f4f6f5"/>
+<text x="1155" y="425" font-size="12" fill="#1f5f9e" font-weight="700" text-anchor="middle">collects suggestions,</text>
+<rect x="1111.2" y="429" width="87.6" height="17" rx="4" fill="#f4f6f5"/>
+<text x="1155" y="442" font-size="12" fill="#1f5f9e" font-weight="700" text-anchor="middle">manages keys</text>
+<rect x="40" y="755" width="270" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="765" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="58" y="781" font-size="16" fill="#13262c" font-weight="700">Visitors</text>
+<text x="58" y="802" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="802" font-size="13" fill="#51636a">Anyone, no sign-in needed</text>
+<rect x="730" y="715" width="370" height="150" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="730" y="725" width="5" height="130" rx="2" fill="#1a6444"/>
+<text x="748" y="741" font-size="16" fill="#13262c" font-weight="700">Public website</text>
+<text x="748" y="760" font-size="12" fill="#1a6444" font-family="Consolas, Menlo, monospace">Cloudflare Pages</text>
+<text x="748" y="782" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="782" font-size="13" fill="#51636a">Search runs in the visitor's browser</text>
+<text x="748" y="803" font-size="13" fill="#1a6444">•</text>
+<text x="761" y="803" font-size="13" fill="#51636a">Pauses until the next day before the free limits</text>
+<text x="761" y="821" font-size="13" fill="#51636a">are used up</text>
+<rect x="1210" y="735" width="390" height="112" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="1210" y="745" width="5" height="92" rx="2" fill="#1f5f9e"/>
+<text x="1228" y="761" font-size="16" fill="#13262c" font-weight="700">Website database</text>
+<text x="1228" y="780" font-size="12" fill="#1f5f9e" font-family="Consolas, Menlo, monospace">Cloudflare D1</text>
+<text x="1228" y="802" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="802" font-size="13" fill="#51636a">Finished public pages only</text>
+<text x="1228" y="823" font-size="13" fill="#1f5f9e">•</text>
+<text x="1241" y="823" font-size="13" fill="#51636a">No drafts or private entries</text>
+<polyline points="310,796 728,796" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<rect x="482.5" y="787" width="75" height="17" rx="4" fill="#f4f6f5"/>
+<text x="520" y="800" font-size="12" fill="#1a6444" font-weight="700" text-anchor="middle">no sign-in</text>
+<polyline points="1100,805 1208,805" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1100,640 1165,640 1165,765 1208,765" fill="none" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1f5f9e)"/>
+<rect x="1092.3" y="687" width="125.39999999999999" height="17" rx="4" fill="#f4f6f5"/>
+<text x="1155" y="700" font-size="12" fill="#1f5f9e" font-weight="700" text-anchor="middle">publishes approved</text>
+<rect x="1104.9" y="704" width="100.2" height="17" rx="4" fill="#f4f6f5"/>
+<text x="1155" y="717" font-size="12" fill="#1f5f9e" font-weight="700" text-anchor="middle">public entries</text>
+<rect x="375" y="915" width="1260" height="150" rx="16" fill="none" stroke="#9a5b00" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="393" y="942" font-size="15" fill="#9a5b00" font-weight="700">Laptop</text>
+<rect x="730" y="948" width="370" height="100" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="730" y="958" width="5" height="80" rx="2" fill="#9a5b00"/>
+<text x="748" y="974" font-size="16" fill="#13262c" font-weight="700">Weekly backup</text>
+<text x="748" y="995" font-size="13" fill="#9a5b00">•</text>
+<text x="761" y="995" font-size="13" fill="#51636a">Runs every Sunday</text>
+<rect x="1210" y="948" width="390" height="100" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="1210" y="958" width="5" height="80" rx="2" fill="#9a5b00"/>
+<text x="1228" y="974" font-size="16" fill="#13262c" font-weight="700">Backup files</text>
+<text x="1228" y="995" font-size="13" fill="#9a5b00">•</text>
+<text x="1241" y="995" font-size="13" fill="#51636a">Each one is restored and compared before it is kept</text>
+<text x="1228" y="1016" font-size="13" fill="#9a5b00">•</text>
+<text x="1241" y="1016" font-size="13" fill="#51636a">The newest 26 are kept</text>
+<polyline points="1600,550 1618,550 1618,902 915,902 915,946" fill="none" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1f5f9e)"/>
+<rect x="925.25" y="893" width="169.5" height="17" rx="4" fill="#f4f6f5"/>
+<text x="1010" y="906" font-size="12" fill="#1f5f9e" font-weight="700" text-anchor="middle">reads entries and history</text>
+<polyline points="1100,998 1208,998" fill="none" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1f5f9e)"/>
+<line x1="40" y1="1095" x2="78" y2="1095" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<text x="90" y="1099" font-size="13" fill="#51636a">Request</text>
+<line x1="171.9" y1="1095" x2="209.9" y2="1095" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1f5f9e)"/>
+<text x="221.9" y="1099" font-size="13" fill="#51636a">Data copied between parts</text>
+</svg>
