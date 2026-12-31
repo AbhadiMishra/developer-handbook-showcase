@@ -1,84 +1,117 @@
 # Developer Handbook
 
-A personal knowledge base that turns engineering problems into short, searchable lessons. AI assistants can suggest entries, but nothing is saved to the handbook or published until a person approves it.
+A personal knowledge base that turns engineering problems into short, searchable lessons. AI assistants can suggest entries, but nothing is added to the handbook or published until I approve it.
 
-Built by **Abhinav Mishra**, with AI coding assistants. The source code is private. I am happy to run the app and walk through the code in an interview.
+Built by **Abhinav Mishra**, with AI coding assistants.
 
-**[Try the interactive demo](https://abhadimishra.github.io/developer-handbook-showcase/demo/)** in your browser. It uses made-up entries and needs no sign-in.
+- **[Try the interactive demo](https://abhadimishra.github.io/developer-handbook-showcase/demo/):** follow one suggestion from an AI assistant to the public website. It runs in your browser and needs no sign-in.
+- **[Open the live website](https://abhinav-handbook.pages.dev):** read the entries I have published.
 
-**[Open the live website](https://abhinav-handbook.pages.dev)** to read the published entries.
+[![The interactive demo, with its four steps and an open handbook entry](images/demo.png)](https://abhadimishra.github.io/developer-handbook-showcase/demo/)
 
-![A handbook entry open in the reader](images/reader.png)
-
-*All screenshots use made-up sample entries.*
+*The demo and all screenshots use made-up entries.*
 
 ## The problem
 
-I kept solving hard problems at work and forgetting the reasons a few months later. Notes were scattered, and AI chats held useful answers that were hard to find again.
+I kept solving hard problems at work and forgetting the reasons a few months later. Notes were scattered, and useful answers from AI chats were hard to find again.
 
 I wanted one place that:
 
 - keeps the problem, the solution and the reason together
 - accepts entries from the AI tools I already use
-- never saves or publishes AI text without my approval
-- costs nothing to run and keeps private data on my own computer
+- never adds or publishes AI text without my approval
+- costs nothing to run
 
 ## How it works
 
 ```mermaid
 flowchart TD
     A[AI assistants] -->|suggest an entry| B[Online inbox]
-    B -->|collected by| C[Private app on my laptop]
-    C --> D{I review it}
-    D -->|reject| E[Kept out of the handbook]
-    D -->|approve| F[Handbook]
-    F -->|only what I publish| G[Public website]
+    B --> C{I review it in the private app}
+    C -->|reject| D[Kept out of the handbook]
+    C -->|approve| E[(Private handbook)]
+    E -->|only what I publish| F[(Published entries)]
+    F --> G[Public website]
 ```
 
-The laptop collects suggestions from the inbox, so the internet never needs a way into the laptop.
+The private app is behind a sign-in that only I can pass. The public website has its own database, which holds only published entries, so it has no connection to the private ones.
 
 ## What I built
 
-- **Review queue:** approve, edit or reject every suggestion.
-- **Search:** find entries by keyword, close spelling or short ID.
+- **Review queue:** compare the current and proposed text, then approve or reject it.
+- **Search:** find entries by keyword or by a short number such as E12.
 - **AI connections:** assistants connect through the Model Context Protocol (MCP), a standard way to give AI tools access to other software.
 - **Access keys:** each person or device gets its own key, which I can turn off at any time.
-- **Quizzes:** scheduled questions help me remember what I wrote.
-- **Publishing:** approved entries can be exported to a website that works while my laptop is off.
+- **Publishing:** choose which approved entries go public, and take them down again.
 
-| Review queue | Access keys |
+| Reviewing a suggested edit | Managing access keys |
 | --- | --- |
-| ![Entries waiting for review](images/review.png) | ![The page for managing access keys](images/keys.png) |
+| ![Current and proposed text side by side, with the changed words marked](images/review.png) | ![A list of access keys with buttons to replace or turn off each one](images/keys.png) |
+
+![An entry on the public website](images/website.png)
+
+## Four problems I had to solve
+
+### Publishing used too much processing time
+
+The first version ran on my laptop. After I moved it online, publishing got slower as the handbook grew, and it passed the free plan's limit of about 10 ms of processing time per request. The main cause was converting the same text to HTML three times.
+
+Converting it once, along with two smaller fixes, gave this result with 84 entries:
+
+| Processing time to publish one entry | Before | After |
+| --- | --- | --- |
+| Average | 13.6 ms | 5.2 ms |
+| Slowest | 34 ms | 11 ms |
+
+*Measured on Cloudflare, which recorded 45 publishes before the change and 30 after it.*
+
+### Moving the data without losing any
+
+I rehearsed the move with made-up entries first. Then I copied the 84 real entries and compared every row with the original before switching over. The laptop version stayed in place as a way back.
+
+### Keeping the cost at zero
+
+The private app and the website count their own daily use. Each one pauses until the next day before it can use up the free allowance. A short pause is better than a surprise bill or a broken service.
+
+### Trusting the backups
+
+A backup that has never been restored might not work. Each weekly backup is restored into a test database and compared with the original before it counts as good.
 
 ## Main decisions
 
-| Decision | Instead of | Why |
+| Decision | Instead of | What it cost |
 | --- | --- | --- |
-| Keep the main database on my laptop | An always-on cloud server | Private data stays with me, and there is no monthly cost |
-| Use a small online inbox | Opening the laptop to the internet | Suggestions arrive even when the laptop is off |
-| Require approval for every entry | Saving AI text automatically | AI can sound certain and still be wrong |
-| Publish a static website | Serving readers from the app | Readers never touch the private app |
-| Give each person a separate key | One shared password | I can turn off one person without affecting the rest |
+| Run online on a free plan | Running on my laptop | I depend on one provider, and I gave up quizzes and search by meaning |
+| Approve every entry by hand | Saving AI text automatically | It takes my time, but AI can sound certain and still be wrong |
+| Keep published entries in a separate database | One database for everything | Publishing has to copy data and handle stopping halfway |
+| Give each person or device a key | One shared password | There are more keys to manage |
+
+## My role and how I used AI
+
+I set the requirements, chose between the options and decided what to give up. I also reviewed the results and approved each release. AI coding assistants wrote most of the code and tests under my direction.
+
+The source code is private. I am happy to run the app and walk through the code in an interview.
 
 ## Technology
 
-- **App:** TypeScript, Node.js, Fastify, React and Vite
-- **Data:** PostgreSQL in Docker
-- **Online parts:** Cloudflare Workers, D1 and Pages
+- **App:** TypeScript, React and Vite
+- **Hosting and data:** Cloudflare Workers, Pages and D1 (a SQLite database)
+- **Sign-in:** Cloudflare Access
 - **AI connection:** Model Context Protocol
+- **First version, on my laptop:** Node.js, Fastify, PostgreSQL and Docker
 - **Tests:** Node.js test runner, jsdom and Playwright
 
 ## Testing
 
-291 automated tests cover the app and the online inbox, including sign-in, access rules, imports, search and publishing. All of them passed on 31 December 2026.
+321 automated tests cover both versions, including sign-in, access rules, search, publishing, the data move and backups. Separate browser tests click through the private app and the demo. All of them passed on 31 December 2026.
 
 ## What I learned
 
-- **Human review matters most.** Getting AI to write entries was easy. Making them safe and correct to keep was the real work.
-- **Simple setups are easier to protect.** I planned an always-on server, then dropped it because an inbox and a static website did the job.
+- **Human review matters most.** Getting AI to write entries was easy. Making them correct and safe to keep was the real work.
+- **Measure with real amounts of data.** Publishing looked fine with 5 entries and was too slow with 84.
 - **Plan for failure.** Imports and publishing can stop halfway, so both had to be safe to run again.
 
-## Try the AI connection
+## Connect your AI assistant
 
 The setup guide for Claude Code, Codex and Antigravity is in [developer-handbook](https://github.com/AbhadiMishra/developer-handbook). It needs an access key from me.
 
