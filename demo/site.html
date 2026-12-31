@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; form-action 'none'">
+  <title>Developer Handbook demo: public website</title>
+  <base target="_blank">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/site-CWG8IJMI.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/markdown-it-C3V4T6T-.js">
+  <link rel="modulepreload" crossorigin href="./assets/server-Ugjs47O8.js">
+  <link rel="stylesheet" crossorigin href="./assets/site-5-saU_Vy.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Engineering problems, explained simply</p>
+      <a class="site-name" href="/" data-route>Developer Handbook</a>
+    </header>
+    <form class="search panel" action="/" role="search">
+      <label for="query">Search entries<input id="query" name="q" type="search" placeholder="Search title, content or entry number, such as E12" required></label>
+      <button type="submit">Search</button>
+      <a class="button secondary" href="/" data-route>Clear</a>
+    </form>
+    <main id="content" aria-busy="true">
+      <p>Loading the handbook…</p>
+    </main>
+  </div>
+  <p class="sr-only" id="announcement" role="status"></p>
+  <button class="move-up" id="move-up" type="button" aria-label="Return to search" title="Return to search" hidden>↑</button>
+  <noscript><p class="page">Enable JavaScript to browse and search the handbook.</p></noscript>
+</body>
+</html>

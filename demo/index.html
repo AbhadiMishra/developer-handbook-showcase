@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; form-action 'none'">
+  <title>Developer Handbook: interactive demo</title>
+  <meta name="description" content="Try a personal knowledge base where AI assistants suggest entries and a person approves them. Invented data, no sign-in.">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-Br5onH-Q.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/markdown-it-C3V4T6T-.js">
+  <link rel="modulepreload" crossorigin href="./assets/server-Ugjs47O8.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-IIZtw9oC.css">
+</head>
+<body>
+  <header>
+    <div class="title"><h1>Developer Handbook</h1><p>Interactive demo by Abhinav Mishra. All entries are made up, and what you do stays in this browser tab.</p></div>
+    <div class="links"><a href="https://github.com/AbhadiMishra/developer-handbook-showcase">About the project</a><button type="button" class="plain" id="reset">Start over</button></div>
+  </header>
+  <section class="tour" aria-labelledby="tour-title">
+    <h2 id="tour-title">Follow one suggestion from an AI assistant to the public website</h2>
+    <ol>
+      <li id="step-send"><strong>Suggest</strong><span>An AI assistant sends an entry to the inbox.</span><button type="button" id="send">Send a suggestion</button></li>
+      <li id="step-approve"><strong>Review</strong><span>Press “Import from inbox”, open the entry and approve it as public.</span><button type="button" id="review">Open submissions</button></li>
+      <li id="step-publish"><strong>Publish</strong><span>Nothing goes online until you press “Publish”.</span><button type="button" id="publish">Open publish stack</button></li>
+      <li id="step-read"><strong>Read</strong><span>Now visitors can find it on the public website.</span><button type="button" id="read">Open the website</button></li>
+    </ol>
+    <p id="note" role="status"></p>
+  </section>
+  <nav aria-label="Demo views"><button type="button" id="view-app" aria-pressed="true">Private app <small>only the owner</small></button><button type="button" id="view-site" aria-pressed="false">Public website <small>everybody</small></button></nav>
+  <div class="frames"><iframe id="app" src="./app.html" title="Private app"></iframe><iframe id="site" src="./site.html" title="Public website" hidden></iframe></div>
+  <noscript>This demo needs JavaScript.</noscript>
+</body>
+</html>
