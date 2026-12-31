@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 1000" width="1660" height="1000" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, Arial, sans-serif">
+<title id="t">Developer Handbook: laptop app</title>
+<desc id="d">The first version, built to run in Docker on one laptop. It holds an older copy of the online handbook.</desc>
+<defs><marker id="a1a6444" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a6444"/></marker><marker id="a8a969b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a969b"/></marker></defs>
+<rect x="0" y="0" width="1660" height="1000" rx="0" fill="#f4f6f5" stroke="none" stroke-width="1.5"/>
+<rect x="1302" y="26" width="318" height="34" rx="17" fill="#9a5b00" stroke="none" stroke-width="1.5"/>
+<text x="1461" y="48" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">LAPTOP VERSION · STOPPED 31 DEC 2026</text>
+<text x="40" y="50" font-size="26" fill="#13262c" font-weight="700">Developer Handbook: laptop app</text>
+<text x="40" y="76" font-size="14" fill="#51636a">The first version, built to run in Docker on one laptop. It holds an older copy of the online handbook.</text>
+<rect x="375" y="105" width="805" height="790" rx="16" fill="none" stroke="#9a5b00" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="393" y="132" font-size="15" fill="#9a5b00" font-weight="700">Laptop (Docker Compose)</text>
+<rect x="40" y="210" width="270" height="100" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="220" width="5" height="80" rx="2" fill="#1a6444"/>
+<text x="58" y="236" font-size="16" fill="#13262c" font-weight="700">Owner</text>
+<text x="58" y="257" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="257" font-size="13" fill="#51636a">Browser on this laptop</text>
+<text x="58" y="278" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="278" font-size="13" fill="#51636a">Signs in with a password</text>
+<rect x="40" y="420" width="270" height="120" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="40" y="430" width="5" height="100" rx="2" fill="#1a6444"/>
+<text x="58" y="446" font-size="16" fill="#13262c" font-weight="700">Agents on the laptop</text>
+<text x="58" y="467" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="467" font-size="13" fill="#51636a">Claude Code and other local</text>
+<text x="71" y="485" font-size="13" fill="#51636a">agents</text>
+<text x="58" y="506" font-size="13" fill="#1a6444">•</text>
+<text x="71" y="506" font-size="13" fill="#51636a">Use a local MCP token</text>
+<rect x="410" y="190" width="360" height="385" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="410" y="200" width="5" height="365" rx="2" fill="#9a5b00"/>
+<text x="428" y="216" font-size="16" fill="#13262c" font-weight="700">App</text>
+<text x="428" y="235" font-size="12" fill="#9a5b00" font-family="Consolas, Menlo, monospace">Docker container</text>
+<text x="428" y="257" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="257" font-size="13" fill="#51636a">Node.js and Fastify, with React screens</text>
+<text x="428" y="278" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="278" font-size="13" fill="#51636a">Review, edit, search, history, access keys and</text>
+<text x="441" y="296" font-size="13" fill="#51636a">publishing</text>
+<text x="428" y="317" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="317" font-size="13" fill="#51636a">Quizzes with a review schedule</text>
+<text x="428" y="338" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="338" font-size="13" fill="#51636a">MCP tools: search, get_entry, save_case,</text>
+<text x="441" y="356" font-size="13" fill="#51636a">submit_critique, propose_change, propose_quiz</text>
+<text x="428" y="377" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="377" font-size="13" fill="#51636a">Collected suggestions from the online inbox</text>
+<text x="441" y="395" font-size="13" fill="#51636a">every 5 minutes, until the switch</text>
+<text x="428" y="416" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="416" font-size="13" fill="#51636a">Its Cloudflare settings are now empty, so it</text>
+<text x="441" y="434" font-size="13" fill="#51636a">cannot collect or publish</text>
+<rect x="850" y="190" width="300" height="190" rx="10" fill="#fff" stroke="#1f5f9e" stroke-width="1.5"/>
+<rect x="850" y="200" width="5" height="170" rx="2" fill="#1f5f9e"/>
+<text x="868" y="216" font-size="16" fill="#13262c" font-weight="700">Database</text>
+<text x="868" y="235" font-size="12" fill="#1f5f9e" font-family="Consolas, Menlo, monospace">Docker container</text>
+<text x="868" y="257" font-size="13" fill="#1f5f9e">•</text>
+<text x="881" y="257" font-size="13" fill="#51636a">PostgreSQL 18 with pgvector and</text>
+<text x="881" y="275" font-size="13" fill="#51636a">pg_trgm</text>
+<text x="868" y="296" font-size="13" fill="#1f5f9e">•</text>
+<text x="881" y="296" font-size="13" fill="#51636a">84 entries, as they were at the switch</text>
+<rect x="850" y="430" width="300" height="165" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="850" y="440" width="5" height="145" rx="2" fill="#9a5b00"/>
+<text x="868" y="456" font-size="16" fill="#13262c" font-weight="700">Search by meaning</text>
+<text x="868" y="475" font-size="12" fill="#9a5b00" font-family="Consolas, Menlo, monospace">Ollama (optional)</text>
+<text x="868" y="497" font-size="13" fill="#9a5b00">•</text>
+<text x="881" y="497" font-size="13" fill="#51636a">Model: nomic-embed-text, 768 numbers</text>
+<text x="881" y="515" font-size="13" fill="#51636a">per section</text>
+<polyline points="310,260 408,260" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="310,480 408,480" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="770,285 848,285" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="770,510 848,510" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<rect x="410" y="680" width="360" height="170" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="410" y="690" width="5" height="150" rx="2" fill="#9a5b00"/>
+<text x="428" y="706" font-size="16" fill="#13262c" font-weight="700">Website files</text>
+<text x="428" y="727" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="727" font-size="13" fill="#51636a">Built from approved public entries</text>
+<text x="428" y="748" font-size="13" fill="#9a5b00">•</text>
+<text x="441" y="748" font-size="13" fill="#51636a">Uploaded with Wrangler</text>
+<polyline points="590,575 590,678" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<rect x="561.95" y="617" width="56.1" height="17" rx="4" fill="#f4f6f5"/>
+<text x="590" y="630" font-size="12" fill="#1a6444" font-weight="700" text-anchor="middle">publish</text>
+<rect x="850" y="680" width="300" height="170" rx="10" fill="#fff" stroke="#9a5b00" stroke-width="1.5"/>
+<rect x="850" y="690" width="5" height="150" rx="2" fill="#9a5b00"/>
+<text x="868" y="706" font-size="16" fill="#13262c" font-weight="700">Older backups</text>
+<text x="868" y="727" font-size="13" fill="#9a5b00">•</text>
+<text x="881" y="727" font-size="13" fill="#51636a">Database copies kept on the laptop</text>
+<text x="868" y="748" font-size="13" fill="#9a5b00">•</text>
+<text x="881" y="748" font-size="13" fill="#51636a">Hold the edit history from before the</text>
+<text x="881" y="766" font-size="13" fill="#51636a">move</text>
+<rect x="1250" y="105" width="370" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="1250" y="115" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="1268" y="131" font-size="16" fill="#13262c" font-weight="700">Browser chats and other agents</text>
+<text x="1268" y="152" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="152" font-size="13" fill="#51636a">Send suggestions from any device</text>
+<rect x="1230" y="240" width="410" height="555" rx="16" fill="none" stroke="#1a6444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1248" y="267" font-size="15" fill="#1a6444" font-weight="700">Cloudflare</text>
+<rect x="1250" y="285" width="370" height="165" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="1250" y="295" width="5" height="145" rx="2" fill="#1a6444"/>
+<text x="1268" y="311" font-size="16" fill="#13262c" font-weight="700">Online inbox</text>
+<text x="1268" y="330" font-size="12" fill="#1a6444" font-family="Consolas, Menlo, monospace">Cloudflare Worker</text>
+<text x="1268" y="352" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="352" font-size="13" fill="#51636a">Held suggestions while the laptop was off</text>
+<text x="1268" y="373" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="373" font-size="13" fill="#51636a">Still running. The online owner app collects</text>
+<text x="1281" y="391" font-size="13" fill="#51636a">from it now.</text>
+<rect x="1250" y="600" width="370" height="165" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="1250" y="610" width="5" height="145" rx="2" fill="#1a6444"/>
+<text x="1268" y="626" font-size="16" fill="#13262c" font-weight="700">Public website</text>
+<text x="1268" y="645" font-size="12" fill="#1a6444" font-family="Consolas, Menlo, monospace">Cloudflare Pages</text>
+<text x="1268" y="667" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="667" font-size="13" fill="#51636a">Was a set of static files from the laptop</text>
+<text x="1268" y="688" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="688" font-size="13" fill="#51636a">Now reads the online website database</text>
+<rect x="1250" y="850" width="370" height="82" rx="10" fill="#fff" stroke="#1a6444" stroke-width="1.5"/>
+<rect x="1250" y="860" width="5" height="62" rx="2" fill="#1a6444"/>
+<text x="1268" y="876" font-size="16" fill="#13262c" font-weight="700">Visitors</text>
+<text x="1268" y="897" font-size="13" fill="#1a6444">•</text>
+<text x="1281" y="897" font-size="13" fill="#51636a">Anyone, no sign-in needed</text>
+<polyline points="1435,187 1435,283" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1435,850 1435,767" fill="none" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<polyline points="1250,370 1205,370 1205,158 590,158 590,188" fill="none" stroke="#8a969b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a8a969b)"/>
+<rect x="815.4" y="149" width="289.2" height="17" rx="4" fill="#f4f6f5"/>
+<text x="960" y="162" font-size="12" fill="#51636a" font-weight="700" text-anchor="middle">collected suggestions (off since the switch)</text>
+<polyline points="590,850 590,875 1205,875 1205,685 1248,685" fill="none" stroke="#8a969b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a8a969b)"/>
+<rect x="818.55" y="866" width="282.9" height="17" rx="4" fill="#f4f6f5"/>
+<text x="960" y="879" font-size="12" fill="#51636a" font-weight="700" text-anchor="middle">uploaded the website (off since the switch)</text>
+<line x1="40" y1="965" x2="78" y2="965" stroke="#1a6444" stroke-width="2" marker-end="url(#a1a6444)"/>
+<text x="90" y="969" font-size="13" fill="#51636a">Request</text>
+<line x1="171.9" y1="965" x2="209.9" y2="965" stroke="#8a969b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a8a969b)"/>
+<text x="221.9" y="969" font-size="13" fill="#51636a">Turned off since 31 December 2026</text>
+</svg>

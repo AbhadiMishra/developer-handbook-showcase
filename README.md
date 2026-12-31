@@ -40,6 +40,10 @@ This is the whole online version in detail:
 
 [![Diagram of the inbox, the private app, the public website, their databases and the weekly backup](images/online-app.svg)](images/online-app.svg)
 
+The first version ran on my laptop. I stopped it after the move and kept it as an older copy:
+
+[![Diagram of the first version: the app and its database on a laptop, with an inbox and a website on Cloudflare](images/laptop-app.svg)](images/laptop-app.svg)
+
 ## What I built
 
 - **Review queue:** compare the current and proposed text, then approve or reject it.
