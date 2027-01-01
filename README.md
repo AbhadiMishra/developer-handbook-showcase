@@ -52,6 +52,21 @@ The [detailed diagrams](#detailed-diagrams) show every part of the app and its d
 
 ![An entry on the public website](images/website.png)
 
+## How the design changed
+
+The first design used the same green for the private app and the public website. In January 2027 I compared four colour palettes for the website and designed a separate look for the private app:
+
+- **Two looks:** the public website uses warm clay colours, which are calm for reading. The private app is deep red with a side menu, so I can always tell which one I am in.
+- **Light and dark:** both follow the device setting until you choose, then remember your choice.
+- **Clearer decisions:** Approve is green with a tick, and Reject is a red outline with a cross. The colour is never the only sign.
+
+| | First design | Current design |
+| --- | --- | --- |
+| **Public website** | <img src="images/first-website.png" alt="The public website in green" width="400"> | <img src="images/website.png" alt="The public website in clay colours" width="400"> |
+| **Reviewing an edit** | <img src="images/first-review.png" alt="A suggested edit in the green design" width="400"> | <img src="images/review.png" alt="The same edit in the red design, with a green Approve button" width="400"> |
+| **Access keys** | <img src="images/first-keys.png" alt="The keys page in green, with the menu at the top" width="400"> | <img src="images/keys.png" alt="The keys page in red, with the menu at the side" width="400"> |
+| **Interactive demo** | <img src="images/first-demo.png" alt="The demo in green" width="400"> | <img src="images/demo.png" alt="The demo with clay steps around the red private app" width="400"> |
+
 ## Four problems I had to solve
 
 ### Publishing used too much processing time
